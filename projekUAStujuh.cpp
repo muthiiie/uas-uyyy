@@ -359,8 +359,37 @@ void jualBarang() {
         cout << "PERHATIAN: stok " << b->nama << " menipis, segera restok!\n";
 }
 
+// DATA DUMMY
+void tambahDummy(const string &nama, int stok, int harga) {
+    if (jumlahData >= kapasitas)
+        PerbesarArray(false);   // false = tanpa pesan info
+
+    Barang b;
+    b.kode  = buatKode();       // tetap pakai kode otomatis, counter ikut naik
+    b.nama  = nama;
+    b.stok  = stok;
+    b.harga = harga;
+    daftarBarang[jumlahData++] = b;
+}
+
+void isiDataDummy() {
+    tambahDummy("Indomie Goreng",      50,  3500);
+    tambahDummy("Indomie Soto",        8,   3200);   // menipis
+    tambahDummy("Beras 5kg",           20,  68000);
+    tambahDummy("Minyak Goreng 1L",    15,  18000);
+    tambahDummy("Gula Pasir 1kg",      5,   16500);  // menipis
+    tambahDummy("Teh Botol",           30,  5000);
+    tambahDummy("Teh Pucuk",           0,   4000);   // stok habis
+    tambahDummy("Kopi Kapal Api",      12,  2500);
+    tambahDummy("Sabun Mandi Lifebuoy", 25, 4500);
+    tambahDummy("Sabun Cuci Piring",   10,  9000);   // tepat di batas menipis
+    tambahDummy("Telur Ayam 1kg",      7,   28000);  // menipis
+    tambahDummy("Susu UHT Coklat",     40,  6500);
+}
+
 int main() {
     int pilih;
+    isiDataDummy();
     do
     {
         cout << "\n===== MANAJEMEN STOK TOKO =====\n"
