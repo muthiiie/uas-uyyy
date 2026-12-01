@@ -19,9 +19,8 @@ Barang *daftarBarang = nullptr;
 int jumlahData = 0;
 int kapasitas = 0;
 long long totalPenjualan = 0;
-int counterKode = 0;   // penghitung kode otomatis
+int counterKode = 0;   
 
-//aray dinamis
 void PerbesarArray(bool munculPesan = true) {
     int kapasitasBaru = (kapasitas == 0) ? kapasitasAwal : kapasitas * 2;
     Barang *arrayBaru = new Barang[kapasitasBaru];
@@ -35,7 +34,6 @@ void PerbesarArray(bool munculPesan = true) {
         cout << "[Info!] Kapasitas Array diperbesar menjadi " << kapasitas << "\n";
 }
 
-// FUNGSI TAMBAHAN/BANTUAN
 string hurufKecil(string s) {
     for (int i = 0; i < (int)s.length(); i++)
         s[i] = tolower(s[i]);
@@ -58,7 +56,6 @@ int bacaAngka(const string &tanya) {
     }
 }
 
-// buat kode otomatis: BRG001, BRG002, ...
 string buatKode() {
     counterKode++;
     string angka = to_string(counterKode);
@@ -66,7 +63,6 @@ string buatKode() {
     return "BRG" + angka;
 }
 
-// tanya konfirmasi y/n
 bool konfirmasi(const string &pertanyaan) {
     string jawab;
     while (true) {
@@ -91,13 +87,11 @@ void tampilkanBaris(int urutan, const Barang &brg) {
     cout << left << setw(5) << urutan << setw(10) << brg.kode << setw(25) << brg.nama << setw(8) << brg.stok << "Rp" << brg.harga << "\n";
 }
 
-// FITUR
 void tambahBarang() {
     Barang baru;
     baru.kode = buatKode();
     cout << "Kode Barang : " << baru.kode << " (otomatis)\n";
 
-    // nama wajib diisi, ulangi sampai tidak kosong
     do {
         cout << "Nama Barang : ";
         getline(cin, baru.nama);
@@ -126,8 +120,6 @@ void tampilSemua() {
     garis();
 }
 
-// SEARCHING
-// cari berdasarkan kode (cocok persis), return indeks atau -1
 int carikode(const string &kodecari) {
     string target = hurufKecil(kodecari);
 for (int i = 0; i < jumlahData; i++)
@@ -138,11 +130,9 @@ for (int i = 0; i < jumlahData; i++)
     return -1;
 }
 
-// mencari barang lewat KODE maupun NAMA
 int cariBarang(const string &kunci) {
     if (kunci.empty()) return -1;
 
-    // 1. kode cocok persis
     int idxKode = carikode(kunci);
     if (idxKode != -1) return idxKode;
 
@@ -156,14 +146,12 @@ int cariBarang(const string &kunci) {
         string namaKecil = hurufKecil(daftarBarang[i].nama);
         string kodeKecil = hurufKecil(daftarBarang[i].kode);
 
-        // 2. nama cocok persis
         if (namaKecil == target)
         {
             delete[] indeksCocok;
             return i;
         }
 
-        // 3. kode ATAU nama cocok sebagian
         if (kodeKecil.find(target) != string::npos ||
             namaKecil.find(target) != string::npos)
             indeksCocok[hitung++] = i;
@@ -215,7 +203,6 @@ void menuCari() {
     else cout << "Barang \"" << kata << "\" tidak ditemukan.\n";
 }
 
-// SORTING
 void tukar(Barang *brgA, Barang *brgB) {
     Barang temp = *brgA;
     *brgA = *brgB;
@@ -359,13 +346,12 @@ void jualBarang() {
         cout << "PERHATIAN: stok " << b->nama << " menipis, segera restok!\n";
 }
 
-// DATA DUMMY
 void tambahDummy(const string &nama, int stok, int harga) {
     if (jumlahData >= kapasitas)
-        PerbesarArray(false);   // false = tanpa pesan info
+        PerbesarArray(false);   
 
     Barang b;
-    b.kode  = buatKode();       // tetap pakai kode otomatis, counter ikut naik
+    b.kode  = buatKode();      
     b.nama  = nama;
     b.stok  = stok;
     b.harga = harga;
@@ -374,16 +360,16 @@ void tambahDummy(const string &nama, int stok, int harga) {
 
 void isiDataDummy() {
     tambahDummy("Indomie Goreng",      50,  3500);
-    tambahDummy("Indomie Soto",        8,   3200);   // menipis
+    tambahDummy("Indomie Soto",        8,   3200);  
     tambahDummy("Beras 5kg",           20,  68000);
     tambahDummy("Minyak Goreng 1L",    15,  18000);
-    tambahDummy("Gula Pasir 1kg",      5,   16500);  // menipis
+    tambahDummy("Gula Pasir 1kg",      5,   16500);  
     tambahDummy("Teh Botol",           30,  5000);
-    tambahDummy("Teh Pucuk",           0,   4000);   // stok habis
+    tambahDummy("Teh Pucuk",           0,   4000);   
     tambahDummy("Kopi Kapal Api",      12,  2500);
     tambahDummy("Sabun Mandi Lifebuoy", 25, 4500);
-    tambahDummy("Sabun Cuci Piring",   10,  9000);   // tepat di batas menipis
-    tambahDummy("Telur Ayam 1kg",      7,   28000);  // menipis
+    tambahDummy("Sabun Cuci Piring",   10,  9000);   
+    tambahDummy("Telur Ayam 1kg",      7,   28000);  
     tambahDummy("Susu UHT Coklat",     40,  6500);
 }
 
